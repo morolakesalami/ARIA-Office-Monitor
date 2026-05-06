@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../../Free_RTOS"
+		},
+		{
+			"name": "OfficeQuality",
+			"path": ".."
+		}
+	],
+	"settings": {}
+}

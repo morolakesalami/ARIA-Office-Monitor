@@ -1,46 +1,26 @@
+# ARIA — Ambient Room Intelligence Assistant
 
-This directory is intended for project specific (private) libraries.
-PlatformIO will compile them to static libraries and link into the executable file.
+An ESP32-based office environment monitor built with FreeRTOS and a custom web dashboard.
 
-The source code of each library should be placed in a separate directory
-("lib/your_library_name/[Code]").
+## Features
+- Real-time temperature, humidity, and CO₂ monitoring
+- FreeRTOS multitasking with queues, semaphores, and event groups
+- Auto-silence (30s) and auto-rearm (60s) alarm timers
+- Beautiful web dashboard served directly from the ESP32
+- Serial and web-based alarm control (SILENCE / RESUME)
 
-For example, see the structure of the following example libraries `Foo` and `Bar`:
+## Hardware
+- ESP32 / ESP32-S3
+- DHT22 or equivalent temp/humidity sensor
+- MQ-135 or equivalent CO₂/air quality sensor
 
-|--lib
-|  |
-|  |--Bar
-|  |  |--docs
-|  |  |--examples
-|  |  |--src
-|  |     |- Bar.c
-|  |     |- Bar.h
-|  |  |- library.json (optional. for custom build options, etc) https://docs.platformio.org/page/librarymanager/config.html
-|  |
-|  |--Foo
-|  |  |- Foo.c
-|  |  |- Foo.h
-|  |
-|  |- README --> THIS FILE
-|
-|- platformio.ini
-|--src
-   |- main.c
+## Setup
+1. Clone the repo
+2. Copy `include/secrets.h.example` to `include/secrets.h` and fill in your WiFi credentials
+3. Open in PlatformIO and flash to your ESP32
+4. Visit the ESP32's IP address in your browser
 
-Example contents of `src/main.c` using Foo and Bar:
-```
-#include <Foo.h>
-#include <Bar.h>
-
-int main (void)
-{
-  ...
-}
-
-```
-
-The PlatformIO Library Dependency Finder will find automatically dependent
-libraries by scanning project source files.
-
-More information about PlatformIO Library Dependency Finder
-- https://docs.platformio.org/page/librarymanager/ldf.html
+## Built with
+- PlatformIO + Arduino framework
+- FreeRTOS (tasks, queues, semaphores, event groups, software timers)
+- Vanilla HTML/CSS/JS dashboard served via ESP32 WebServer
